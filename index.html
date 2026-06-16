@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVE STORY ❤️ MARTIN - Pinterest Style</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid #ff1493;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 30px #ff1493;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #ffc0cb;
+        }
+
+        /* PINTEREST GRID */
+        .pinterest-grid {
+            column-count: 5;
+            column-gap: 20px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1200px) {
+            .pinterest-grid { column-count: 4; }
+        }
+
+        @media (max-width: 900px) {
+            .pinterest-grid { column-count: 3; }
+        }
+
+        @media (max-width: 600px) {
+            .pinterest-grid { column-count: 2; }
+        }
+
+        @media (max-width: 400px) {
+            .pinterest-grid { column-count: 1; }
+        }
+
+        /* CARD */
+        .card {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            animation: fadeInCard 0.6s ease-out backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(n+6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInCard {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(255, 105, 180, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ff69b4;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .card-description {
+            font-size: 0.95em;
+            color: #ddd;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid #ff69b4;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #ff69b4;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close:hover {
+            color: #ff1493;
+        }
+
+        .modal h2 {
+            color: #ff69b4;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .modal p {
+            color: #ddd;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* HEARTS & EFFECTS */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: floatHeart 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) translateX(30px) scale(0);
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 2px solid #ff1493;
+            margin-top: 40px;
+            color: #ffc0cb;
+        }
+
+        footer a {
+            color: #ff69b4;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            text-shadow: 0 0 10px #ff69b4;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>💖 LOVE STORY - MARTIN 💖</h1>
+        <p>Une galerie de moments magiques ✨</p>
+    </header>
+
+    <!-- PINTEREST GRID -->
+    <div class="pinterest-grid" id="grid">
+        <!-- Les cartes seront générées par JavaScript -->
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalText"></p>
+            <button class="card-button" onclick="downloadPDF()">Télécharger 📄</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Made with ❤️ for Martin | © 2026</p>
+    </footer>
+
+    <script>
+        // DONNÉES DES CARTES
+        const cards = [
+            {
+                icon: "❤️",
+                title: "Notre Histoire",
+                description: "Une histoire d'amour unique et magique qui commence aujourd'hui",
+                fullText: "Notre histoire commence le 09/03/2026. C'est le jour où tout a changé. Depuis ce moment, tu es mon évidence, mon sourire, mon amour infini."
+            },
+            {
+                icon: "💕",
+                title: "Moments Précieux",
+                description: "Chaque seconde avec toi est une éternité",
+                fullText: "Les moments qu'on partage ensemble sont mes plus beaux souvenirs. Tu rends chaque jour spécial et rempli d'amour."
+            },
+            {
+                icon: "✨",
+                title: "Magie & Miracles",
+                description: "Tu es le miracle de ma vie",
+                fullText: "Tu es comme une magie qui a transformé ma vie. Chaque jour avec toi est un nouveau miracle que je n'aurais jamais cru possible."
+            },
+            {
+                icon: "🌈",
+                title: "Couleurs de l'Amour",
+                description: "Tu peins ma vie en mille couleurs",
+                fullText: "Avant toi, la vie était en noir et blanc. Maintenant, chaque jour est un arc-en-ciel de couleurs, de rires et de bonheur."
+            },
+            {
+                icon: "💖",
+                title: "Mon Cœur",
+                description: "Tu es le battement de mon cœur",
+                fullText: "Mon cœur bat pour toi. À chaque instant, tu es dans mes pensées, dans chaque battement, dans chaque respiration."
+            },
+            {
+                icon: "🎵",
+                title: "Musique de l'Amour",
+                description: "Notre amour a sa propre mélodie",
+                fullText: "L'amour que je ressens pour toi est comme une belle symphonie qui résonne dans tout mon être. C'est la plus belle musique du monde."
+            },
+            {
+                icon: "🌟",
+                title: "Tu Brilles",
+                description: "Tu es mon étoile la plus brillante",
+                fullText: "Dans un ciel rempli d'étoiles, tu es celle qui brille le plus. Tu illumines ma vie et tu la rendras toujours radieuse."
+            },
+            {
+                icon: "🎁",
+                title: "Tu es Mon Cadeau",
+                description: "Le meilleur cadeau que la vie m'a offert",
+                fullText: "Tu es le meilleur cadeau que la vie m'ait jamais offert. Tu vaux plus que tous les trésors du monde réunis."
+            },
+            {
+                icon: "🔥",
+                title: "Passion",
+                description: "Notre amour brûle d'une flamme éternelle",
+                fullText: "La passion que je ressens pour toi est intense et véritable. C'est un feu qui ne s'éteindra jamais, une passion pour l'éternité."
+            },
+            {
+                icon: "👑",
+                title: "Tu es Mon Roi",
+                description: "Tu règnes sur mon cœur",
+                fullText: "Tu es le roi de mon cœur, de mon âme et de mon univers. Je te couronne de tout mon amour, aujourd'hui et pour toujours."
+            },
+            {
+                icon: "🌺",
+                title: "Beauté Naturelle",
+                description: "Tu es plus belle que toutes les fleurs",
+                fullText: "La beauté que tu possèdes n'est pas seulement extérieure, c'est celle de ton âme. Tu es une fleur rare et précieuse."
+            },
+            {
+                icon: "🌙",
+                title: "Mon Rêve",
+                description: "Tu es mon rêve devenu réalité",
+                fullText: "Je rêvais de trouver quelqu'un comme toi. Et voilà que tu es là, mon rêve le plus beau transformé en réalité."
+            }
+        ];
+
+        // GÉNÉRER LES CARTES
+        const grid = document.getElementById('grid');
+        cards.forEach(card => {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'card';
+            cardDiv.innerHTML = `
+                <div class="card-image">${card.icon}</div>
+                <div class="card-content">
+                    <div class="card-title">${card.title}</div>
+                    <div class="card-description">${card.description}</div>
+                    <button class="card-button" onclick="openModal('${card.title}', '${card.fullText.replace(/'/g, "\\'").replace(/\n/g, " ")}')">
+                        Lire Plus ❤️
+                    </button>
+                </div>
+            `;
+            grid.appendChild(cardDiv);
+        });
+
+        // MODAL FUNCTIONS
+        const modal = document.getElementById('modal');
+        const closeBtn = document.querySelector('.close');
+
+        function openModal(title, text) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            modal.style.display = 'block';
+            createHearts();
+        }
+
+        closeBtn.onclick = () => modal.style.display = 'none';
+
+        window.onclick = (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // HEARTS EFFECT
+        function createHearts() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = window.innerHeight + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // PDF DOWNLOAD
+        function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFillColor(255, 230, 245);
+            doc.rect(0, 0, 210, 297, 'F');
+            
+            doc.setTextColor(255, 105, 180);
+            doc.setFontSize(24);
+            doc.text('💖 LETTRE D\'AMOUR 💖', 20, 30);
+            
+            doc.setTextColor(60, 60, 60);
+            doc.setFontSize(12);
+            
+            const title = document.getElementById('modalTitle').innerText;
+            const text = document.getElementById('modalText').innerText;
+            
+            doc.text('Sujet: ' + title, 20, 45);
+            doc.setFontSize(11);
+            
+            const lines = doc.splitTextToSize(text, 170);
+            doc.text(lines, 20, 60);
+            
+            doc.text('❤️ Je t\'aime pour toujours ❤️', 20, 280);
+            
+            doc.save('lettre_amour_martin.pdf');
+        }
+
+        // MOUSE EFFECTS
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.98) {
+                const emoji = document.createElement('div');
+                emoji.innerHTML = ['❤️', '✨', '💕'][Math.floor(Math.random() * 3)];
+                emoji.style.position = 'fixed';
+                emoji.style.left = e.pageX + 'px';
+                emoji.style.top = e.pageY + 'px';
+                emoji.style.pointerEvents = 'none';
+                emoji.style.fontSize = '20px';
+                emoji.style.animation = 'floatHeart 2s ease-out forwards';
+                document.body.appendChild(emoji);
+                setTimeout(() => emoji.remove(), 2000);
+            }
+        });
+
+        // INITIAL HEARTS
+        window.addEventListener('load', () => {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => createHearts(), i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
